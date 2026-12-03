@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Διαπροσωπική Επικοινωνία | Interpersonal Communication</title>
+  <meta name="description" content="Προγράμματα επιμόρφωσης στη Διαπροσωπική Επικοινωνία — Επιστημονική Υπεύθυνη: Άρτεμις Γιώτσα, Καθηγήτρια Κοινωνικής Ψυχολογίας, Πανεπιστήμιο Ιωαννίνων.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="announce">
+    <strong>Early Bird:</strong> Τιμή 295€ αντί 350€ για έγκαιρες εγγραφές · Δυνατότητα εξόφλησης σε 2 δόσεις
+    <button class="announce__close" aria-label="Κλείσιμο">&times;</button>
+  </div>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="brand">
+        <div class="brand__text">
+          <div class="brand__title">Διαπροσωπική Επικοινωνία</div>
+          <div class="brand__sub">Πανεπιστήμιο Ιωαννίνων · Επιμόρφωση</div>
+        </div>
+      </a>
+      <button class="nav__toggle" aria-label="Μενού" aria-expanded="false"><span></span><span></span><span></span></button>
+      <nav class="nav">
+        <div class="dd">
+          <button class="dd__toggle" type="button" aria-expanded="false">Προγράμματα</button>
+          <div class="dd__menu">
+            <a href="programma-1.html">Οικογένεια, Προσωπικές και Κοινωνικές Σχέσεις</a>
+            <a href="programma-2.html">Επαγγελματική Επικοινωνία: Εργασία, Υγεία και Εκπαίδευση</a>
+          </div>
+        </div>
+        <a href="#kyklos">Τρέχων Κύκλος</a>
+        <div class="dd">
+          <button class="dd__toggle" type="button" aria-expanded="false">Σχετικά με Εμάς</button>
+          <div class="dd__menu">
+            <a href="#ypeythyni">Επιστημονική Υπεύθυνη</a>
+            <a href="#epikoinonia">Επικοινωνία</a>
+          </div>
+        </div>
+        <a href="programma-1.html#aitisi" class="btn btn--yellow btn--sm">Κάνε Αίτηση</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO — Φωτογραφία: Noc uoi, Wikimedia Commons, τροποποιημένη (αφαίρεση μπάρας), CC BY-SA 3.0 -->
+  <section class="hero hero--photo">
+    <div class="hero__inner">
+      <h1><b>Διαπροσωπική Επικοινωνία</b></h1>
+      <div class="hero__en">Interpersonal Communication</div>
+      <p class="hero__lead">Προγράμματα επιμόρφωσης για την ανάπτυξη επικοινωνιακών δεξιοτήτων στην οικογένεια, στις σχέσεις και στον επαγγελματικό χώρο.</p>
+      <form class="search" role="search" autocomplete="off">
+        <input class="search__input" type="search" autocomplete="off" spellcheck="false" placeholder="Αναζήτηση Προγράμματος" aria-label="Αναζήτηση Προγράμματος">
+        <button class="search__btn" type="submit" aria-label="Αναζήτηση"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+        <ul class="search__results" hidden></ul>
+      </form>
+      <div class="hero__actions">
+        <a href="#programmata" class="btn btn--yellow">Δες τα Προγράμματα</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ΠΡΟΓΡΑΜΜΑΤΑ -->
+  <section class="section" id="programmata">
+    <div class="container">
+      <h2 class="section-title">Προγράμματα Επιμόρφωσης</h2>
+      <p class="section-sub">Επικοινωνία στην οικογένεια, στις σχέσεις, στην εργασία, στην υγεία και στην εκπαίδευση</p>
+
+      <div class="cards">
+        <a href="programma-1.html" class="card card--faded" style="background-image: url('images/programma-1.jpg'); background-position: center top;">
+          <div class="card__body">
+            <div class="card__line"></div>
+            <h3 class="card__title">Η Τέχνη της Διαπροσωπικής Επικοινωνίας: Οικογένεια, Προσωπικές και Κοινωνικές Σχέσεις</h3>
+            <div class="card__meta">90 ώρες · Έναρξη Φεβρουάριος 2027</div>
+            <span class="card__more">Περισσότερα →</span>
+          </div>
+        </a>
+
+        <a href="programma-2.html" class="card card--faded card--vivid" style="background-image: url('images/programma-2.jpg'); background-position: center;">
+          <div class="card__body">
+            <div class="card__line"></div>
+            <h3 class="card__title">Η Τέχνη της Διαπροσωπικής Επαγγελματικής Επικοινωνίας: Εργασία, Υγεία και Εκπαίδευση</h3>
+            <div class="card__meta">90 ώρες · Έναρξη Φεβρουάριος 2027</div>
+            <span class="card__more">Περισσότερα →</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ΒΑΣΙΚΑ ΣΤΟΙΧΕΙΑ -->
+  <section class="section section--gray">
+    <div class="container">
+      <div class="features">
+        <div class="feature"><div class="feature__num">90</div><div class="feature__label">ώρες εκπαίδευσης ανά πρόγραμμα</div></div>
+        <div class="feature"><div class="feature__num">5</div><div class="feature__label">θεματικές ενότητες</div></div>
+        <div class="feature"><div class="feature__num">2</div><div class="feature__label">κύκλοι ετησίως</div></div>
+        <div class="feature"><div class="feature__num">295€</div><div class="feature__label">τιμή Early Bird</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ΤΡΕΧΩΝ ΚΥΚΛΟΣ -->
+  <section class="section" id="kyklos">
+    <div class="container">
+      <h2 class="section-title">Τρέχων Κύκλος</h2>
+      <div class="cycle">
+        <div class="cycle__head">
+          <div><span class="cycle__label">1ος Κύκλος</span><strong>Φεβρουάριος – Απρίλιος 2027</strong></div>
+        </div>
+        <div class="cycle__rows">
+          <div class="cycle__row">
+            <div class="cycle__title">Η Τέχνη της Διαπροσωπικής Επικοινωνίας: Οικογένεια, Προσωπικές και Κοινωνικές Σχέσεις</div>
+            <div class="cycle__info">90 ώρες · 350€ <small>(Early Bird 295€)</small></div>
+            <a href="programma-1.html" class="btn btn--yellow btn--sm">Περισσότερα</a>
+          </div>
+          <div class="cycle__row">
+            <div class="cycle__title">Η Τέχνη της Διαπροσωπικής Επαγγελματικής Επικοινωνίας: Εργασία, Υγεία και Εκπαίδευση</div>
+            <div class="cycle__info">90 ώρες · 350€ <small>(Early Bird 295€)</small></div>
+            <a href="programma-2.html" class="btn btn--yellow btn--sm">Περισσότερα</a>
+          </div>
+        </div>
+        <p class="cycle__note">Πραγματοποιούνται δύο κύκλοι ετησίως.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ΕΠΙΣΤΗΜΟΝΙΚΗ ΥΠΕΥΘΥΝΗ -->
+  <section class="section section--gray" id="ypeythyni">
+    <div class="container">
+      <h2 class="section-title">Επιστημονική Υπεύθυνη</h2>
+      <p class="section-sub"><strong>Άρτεμις Γιώτσα</strong><br>Καθηγήτρια Κοινωνικής Ψυχολογίας του Παιδαγωγικού Τμήματος Νηπιαγωγών του Πανεπιστημίου Ιωαννίνων</p>
+    </div>
+  </section>
+
+  <footer class="footer" id="epikoinonia">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <h4>Διαπροσωπική Επικοινωνία</h4>
+          <p>Προγράμματα επιμόρφωσης υπό την επιστημονική ευθύνη της Καθ. Άρτεμις Γιώτσα, Πανεπιστήμιο Ιωαννίνων.</p>
+        </div>
+        <div>
+          <h4>Προγράμματα</h4>
+          <ul>
+            <li><a href="programma-1.html">Οικογένεια &amp; Σχέσεις</a></li>
+            <li><a href="programma-2.html">Επαγγελματική Επικοινωνία</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">© 2026 Διαπροσωπική Επικοινωνία · Πανεπιστήμιο Ιωαννίνων<div class="footer__credit"><a href="https://unsplash.com/illustrations/group-of-diverse-people-standing-with-arms-around-each-other-sUO4pFWiIGA" target="_blank" rel="noopener">Illustration</a> by <a href="https://unsplash.com/@afieqabdillah/illustrations" target="_blank" rel="noopener">Afieq Abdillah</a> on <a href="https://unsplash.com/illustrations" target="_blank" rel="noopener">Unsplash</a> · <a href="https://unsplash.com/illustrations/man-working-on-laptop-at-a-desk-MNeOtIzz-DM" target="_blank" rel="noopener">Illustration</a> by <a href="https://unsplash.com/@maulana_ahmad/illustrations" target="_blank" rel="noopener">maulana ahmad</a> on <a href="https://unsplash.com/illustrations" target="_blank" rel="noopener">Unsplash</a><br>Φωτογραφία: <a href="https://commons.wikimedia.org/wiki/File:Uoi_main-entrance.jpg" target="_blank" rel="noopener">«Uoi main-entrance.jpg»</a> από Noc uoi, μέσω Wikimedia Commons (τροποποιημένη), <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a></div></div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,525 @@
+/* =========================================================
+   Διαπροσωπική Επικοινωνία — κοινό στυλ
+   ========================================================= */
+:root {
+  /* Παλέτα από τις εικονογραφήσεις: σκούρο μπλε βάση + μουσταρδί, τερακότα, φασκόμηλο, άμμος, κρεμ */
+  --navy: #121d38;
+  --navy-2: #1f2c52;
+  --yellow: #ffbf1f;        /* έντονο μουσταρδί (κουμπιά, τονισμοί) */
+  --yellow-dark: #f0a800;
+  --terracotta: #b8432c;
+  --sage: #6e8f6b;
+  --sand: #cbae86;
+  --cream: #f3eee6;
+  --dark: var(--navy);
+  --dark-2: var(--navy-2);
+  --gray: #3f4658;
+  --gray-light: #f1f1f1;
+  --line: #dcdcdc;
+  --text: #121826;
+  --muted: #4c5262;
+  --accent: var(--terracotta);   /* μπάρα ανακοίνωσης */
+  --teal: #3c6247;               /* σκούρο φασκόμηλο για links */
+  --radius: 6px;
+  --max: 1180px;
+  --shadow: 0 6px 24px rgba(18,29,56,.18);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: "Open Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--text);
+  background: #fff;
+  line-height: 1.6;
+  font-size: 16px;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+h1, h2, h3, h4 { line-height: 1.25; margin: 0 0 .5em; }
+.container { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+
+/* ---------- Placeholder για στοιχεία προς επιβεβαίωση ---------- */
+.tbd {
+  background: rgba(245,196,0,.18);
+  outline: 1px dashed var(--yellow-dark);
+  padding: 0 .3em;
+  border-radius: 3px;
+}
+
+/* ---------- Μπάρα ανακοίνωσης ---------- */
+.announce {
+  background: var(--accent);
+  color: #fff;
+  font-size: 14px;
+  text-align: center;
+  padding: 8px 44px;
+  position: relative;
+}
+.announce strong { font-weight: 700; }
+.announce__close {
+  position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+  background: none; border: 0; color: #fff; font-size: 20px; cursor: pointer; line-height: 1;
+}
+.announce.is-hidden { display: none; }
+
+/* ---------- Header ---------- */
+.header {
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  position: sticky; top: 0; z-index: 50;
+}
+.header__inner {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 20px; height: 68px;
+}
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.brand__mark {
+  width: 42px; height: 42px; border-radius: 50%;
+  background: var(--dark); color: var(--yellow);
+  display: grid; place-items: center; font-weight: 700; font-size: 18px;
+}
+.brand__text { line-height: 1.15; }
+.brand__title { font-weight: 700; font-size: 15px; }
+.brand__sub { font-size: 12px; color: var(--muted); }
+
+.nav { display: flex; align-items: center; gap: 22px; }
+.nav a { text-decoration: none; font-size: 15px; color: var(--text); }
+.nav a:hover { color: var(--teal); }
+/* Dropdown μενού */
+.dd { position: relative; }
+.dd__toggle {
+  background: none; border: 0; padding: 0; font: inherit; font-size: 15px; color: var(--text);
+  cursor: pointer; display: flex; align-items: center; gap: 6px;
+}
+.dd__toggle::after {
+  content: ""; border: 5px solid transparent; border-top-color: currentColor; border-bottom: 0; margin-top: 2px;
+}
+.dd__toggle:hover { color: var(--teal); }
+.dd__menu {
+  display: none; position: absolute; top: calc(100% + 18px); left: -16px; min-width: 360px;
+  background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); padding: 8px 0; z-index: 60;
+}
+.dd__menu::before { content: ""; position: absolute; left: 0; right: 0; top: -18px; height: 18px; } /* γέφυρα για hover */
+.dd:hover .dd__menu, .dd.is-open .dd__menu { display: block; }
+.nav .dd__menu a {
+  display: block; padding: 11px 20px; font-size: 14px; text-transform: uppercase; letter-spacing: .02em;
+}
+.nav .dd__menu a:hover { background: var(--gray-light); }
+.nav__lang {
+  border: 1px solid var(--line); border-radius: 4px; padding: 6px 9px; font-size: 14px !important;
+}
+.nav__toggle {
+  display: none; background: none; border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 8px 10px; cursor: pointer;
+}
+.nav__toggle span { display: block; width: 20px; height: 2px; background: var(--text); margin: 4px 0; }
+
+/* ---------- Κουμπιά ---------- */
+.btn {
+  display: inline-block; text-decoration: none; cursor: pointer;
+  font-weight: 600; font-size: 15px; border-radius: 4px;
+  padding: 11px 24px; border: 2px solid transparent; transition: .2s;
+  font-family: inherit;
+}
+.btn--yellow { background: var(--yellow); color: #1d1d1d; }
+.btn--yellow:hover { background: var(--yellow-dark); }
+.btn--ghost { border-color: #fff; color: #fff; background: transparent; }
+.btn--ghost:hover { background: #fff; color: var(--dark); }
+.btn--sm { padding: 7px 16px; font-size: 14px; }
+
+/* ---------- Hero αρχικής ---------- */
+.hero {
+  position: relative; color: #fff; text-align: center;
+  min-height: 520px; display: flex; align-items: center;
+  background:
+    linear-gradient(rgba(18,29,56,.70), rgba(14,22,44,.85)),
+    var(--hero-img, linear-gradient(135deg, #1f2c52, #0e162c));
+  background-size: cover; background-position: center;
+  overflow: hidden;
+}
+.hero__bubbles { position: absolute; inset: 0; opacity: .13; pointer-events: none; }
+.hero__inner { position: relative; width: 100%; padding: 70px 20px; }
+.hero h1 { font-weight: 300; font-size: clamp(30px, 5vw, 50px); margin-bottom: .2em; }
+.hero h1 b { font-weight: 600; }
+.hero__en { font-size: clamp(18px, 2.4vw, 24px); font-weight: 300; opacity: .9; margin-bottom: 18px; }
+.hero__lead { font-size: 17px; max-width: 640px; margin: 0 auto 10px; opacity: .92; }
+.hero__highlight { color: var(--yellow); font-weight: 700; font-size: 22px; margin: 14px 0 28px; }
+/* Φωτογραφία στο hero: λίγο μεγεθυμένη ώστε να μπορεί να μετακινηθεί οριζόντια
+   (1η τιμή = μπλε φίλτρο, 2η = φωτογραφία· μεγαλύτερο % στη θέση = φωτογραφία πιο αριστερά) */
+.hero--photo {
+  background-color: #0e162c;
+  background-image:
+    linear-gradient(rgba(18,29,56,.72), rgba(14,22,44,.86)),
+    linear-gradient(to right, #0e162c 0%, rgba(14,22,44,0) 16%, rgba(14,22,44,0) 72%, #0e162c 88%),   /* ίδιο μπλε σβήσιμο αριστερά & δεξιά */
+    url('../images/hero.jpg');
+  background-size: cover, cover, 88% auto;
+  /* η επιγραφή είναι στο ~32% του ύψους της εικόνας (εικόνα = 88% πλάτους): κρατάμε την επιγραφή ~208px από την κορυφή του πλαισίου */
+  background-position: center, center, 0% calc(208px - 21.3vw);
+  background-repeat: no-repeat;
+}
+/* κενό ανάμεσα στον αγγλικό τίτλο και στην περιγραφή, όπου κάθεται η επιγραφή */
+.hero--photo .hero__en { margin-bottom: 64px; }
+@media (max-width: 1100px) {
+  .hero--photo .hero__en { margin-bottom: 18px; }
+  .hero--photo { background-size: cover, 0 0, cover; background-position: center, center, 30% 30%; }
+}
+
+/* ---------- Αναζήτηση προγραμμάτων ---------- */
+.search { position: relative; display: flex; max-width: 520px; margin: 22px auto 28px; text-align: left; }
+.search__input {
+  flex: 1; min-width: 0; border: 0; border-radius: 4px 0 0 4px;
+  padding: 13px 16px; font: inherit; font-size: 15px; color: var(--text); background: #fff;
+}
+.search__input:focus { outline: 2px solid var(--yellow); outline-offset: 0; }
+.search__btn {
+  border: 0; border-radius: 0 4px 4px 0; background: var(--yellow); color: #1d1d1d;
+  padding: 0 18px; cursor: pointer; display: grid; place-items: center;
+}
+.search__btn:hover { background: var(--yellow-dark); }
+.search__results {
+  position: absolute; top: calc(100% + 6px); left: 0; right: 0; z-index: 20;
+  list-style: none; margin: 0; padding: 6px 0; background: #fff; color: var(--text);
+  border-radius: 4px; box-shadow: var(--shadow); max-height: 320px; overflow-y: auto;
+}
+.search__results a { display: block; padding: 10px 16px; text-decoration: none; font-size: 15px; }
+.search__results a:hover, .search__results a.is-active { background: var(--gray-light); }
+.search__results small { display: block; color: var(--muted); font-size: 13px; }
+.search__empty { padding: 10px 16px; color: var(--muted); font-size: 15px; }
+.hero__actions { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+
+/* ---------- Ενότητες ---------- */
+.section { padding: 70px 0; }
+.section--gray { background: var(--gray-light); }
+.section-title { text-align: center; font-weight: 300; font-size: 34px; margin-bottom: 10px; }
+.section-title::after {
+  content: ""; display: block; width: 64px; height: 5px;
+  background: var(--yellow); margin: 16px auto 0;
+}
+.section-sub { text-align: center; color: var(--muted); max-width: 640px; margin: 18px auto 40px; }
+
+/* ---------- Κάρτες κατευθύνσεων ---------- */
+.cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; max-width: 900px; margin: 0 auto; }
+.card {
+  position: relative; display: flex; flex-direction: column; justify-content: flex-end;
+  min-height: 340px; border-radius: var(--radius); overflow: hidden;
+  color: #fff; text-decoration: none; box-shadow: var(--shadow);
+  background: var(--card-bg); background-size: cover; background-position: center;
+  transition: transform .25s, box-shadow .25s;
+}
+.card::before {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(to bottom, rgba(0,0,0,.05) 25%, rgba(0,0,0,.78));
+}
+.card:hover { transform: translateY(-4px); box-shadow: 0 12px 34px rgba(0,0,0,.2); }
+.card__body { position: relative; padding: 24px; }
+.card__icon { width: 54px; height: 54px; margin-bottom: 12px; }
+.card__line { width: 60px; height: 3px; background: #6f8fa3; margin-bottom: 14px; }
+.card__title { font-size: 19px; font-weight: 400; margin: 0 0 6px; }
+.card__meta { font-size: 14px; opacity: .85; }
+.card__more {
+  display: inline-block; margin-top: 12px; font-size: 14px; color: var(--yellow); font-weight: 600;
+}
+/* Κάρτα με αχνή (faded) εικονογράφηση από πίσω */
+.card--faded { color: var(--text); background-color: var(--cream); }
+.card--faded::before {
+  background: linear-gradient(to bottom, rgba(246,241,234,.20) 0%, rgba(246,241,234,.20) 30%, rgba(246,241,234,.80) 60%, rgba(246,241,234,.95) 85%);
+}
+/* 2ο κουτάκι: έντονο μπεζ fade από πάνω, λευκό fade κάτω πίσω από τα γράμματα */
+.card--vivid::before {
+  background: linear-gradient(to bottom,
+    rgba(232,216,190,.95) 0%,
+    rgba(232,216,190,.55) 18%,
+    rgba(232,216,190,0) 38%,
+    rgba(255,255,255,.05) 42%,
+    rgba(255,255,255,.80) 65%,
+    rgba(255,255,255,.95) 85%);
+}
+.card--faded .card__icon { fill: var(--dark); }
+.card--faded .card__line { background: var(--yellow); }
+.card--faded .card__title { font-weight: 600; }
+.card--faded .card__meta { color: var(--muted); opacity: 1; }
+.card--faded .card__more { color: var(--teal); }
+.footer__credit { font-size: 12px; opacity: .75; margin-top: 4px; }
+
+/* ---------- Πλεονεκτήματα ---------- */
+.features { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.feature { text-align: center; padding: 10px; }
+.feature__num { font-size: 34px; font-weight: 700; color: var(--teal); }
+.feature__label { color: var(--muted); font-size: 15px; }
+
+/* ---------- Τρέχων κύκλος ---------- */
+.cycle { max-width: 900px; margin: 40px auto 0; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: #fff; }
+.cycle__head {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+  background: var(--dark); color: #fff; padding: 18px 24px;
+}
+.cycle__label { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; opacity: .7; }
+.cycle__head strong { font-size: 18px; }
+.cycle__deadline { font-size: 15px; }
+.cycle__row {
+  display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 20px;
+  padding: 18px 24px; border-top: 1px solid var(--line);
+}
+.cycle__row:first-child { border-top: 0; }
+.cycle__title { font-weight: 600; }
+.cycle__info { color: var(--muted); font-size: 15px; white-space: nowrap; }
+.cycle__note { margin: 0; padding: 12px 24px; background: var(--gray-light); font-size: 14px; color: var(--muted); }
+
+/* ---------- Hero σελίδας προγράμματος ---------- */
+.phero {
+  position: relative; color: #fff;
+  background:
+    linear-gradient(90deg, rgba(14,22,44,.92) 0%, rgba(14,22,44,.72) 60%, rgba(14,22,44,.55) 100%),
+    var(--hero-img, linear-gradient(135deg, #1f2c52, #0e162c));
+  background-size: cover; background-position: center;
+}
+.phero__inner { padding: 60px 20px 50px; position: relative; }
+.phero__crumbs { font-size: 14px; opacity: .8; margin-bottom: 16px; }
+.phero__crumbs a { color: var(--yellow); text-decoration: none; }
+.phero h1 { font-weight: 300; font-size: clamp(26px, 3.6vw, 40px); max-width: 780px; }
+.phero__resp { font-size: 15px; opacity: .9; margin: 10px 0 4px; }
+.phero__start { font-size: 18px; margin: 14px 0 24px; }
+.phero__actions { display: flex; flex-wrap: wrap; gap: 14px; }
+.badge-early {
+  position: absolute; right: 30px; top: 50%; transform: translateY(-50%);
+  background: var(--yellow); color: #1d1d1d; padding: 16px 18px; width: 150px;
+  border-radius: 4px; box-shadow: var(--shadow);
+}
+.badge-early b { display: block; font-size: 22px; line-height: 1.05; }
+.badge-early span { display: block; font-size: 13px; margin-top: 6px; color: var(--accent); font-weight: 600; }
+
+/* ---------- Layout σελίδας προγράμματος ---------- */
+.program { display: grid; grid-template-columns: 270px 1fr; min-height: 60vh; }
+.aside { background: var(--dark); color: #fff; }
+.aside__inner { position: sticky; top: 68px; padding: 28px 26px; }
+.aside h3 { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; margin-bottom: 18px; }
+.aside dl { margin: 0; }
+.aside dt { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; opacity: .65; }
+.aside dd { margin: 2px 0 18px; font-size: 15px; }
+.aside dd small { display: block; opacity: .75; font-size: 13px; }
+.aside .btn { width: 100%; text-align: center; margin-top: 6px; }
+
+.main { background: #fff; min-width: 0; }
+.tabs {
+  display: flex; gap: 0; background: var(--gray-light); border-bottom: 1px solid var(--line);
+  overflow-x: auto; position: sticky; top: 68px; z-index: 10; scrollbar-width: thin;
+}
+.tab {
+  flex: 0 0 auto; background: none; border: 0; border-bottom: 3px solid transparent;
+  padding: 16px 20px; font: inherit; font-size: 14px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: .03em; color: var(--gray); cursor: pointer;
+}
+.tab:hover { color: var(--text); }
+.tab[aria-selected="true"] { color: var(--text); border-bottom-color: var(--yellow); background: #fff; }
+
+.panel { padding: 40px 44px 60px; max-width: 900px; }
+.panel[hidden] { display: none; }
+.panel h2 { font-weight: 400; font-size: 26px; }
+.panel h2::after { content: ""; display: block; width: 50px; height: 4px; background: var(--yellow); margin-top: 12px; }
+.panel p { margin: 0 0 1em; }
+
+/* ---------- Accordion ενοτήτων ---------- */
+.acc { border: 1px solid var(--line); border-radius: var(--radius); margin-bottom: 12px; overflow: hidden; }
+.acc__head {
+  width: 100%; display: flex; align-items: center; gap: 16px; text-align: left;
+  background: #fff; border: 0; padding: 16px 20px; cursor: pointer; font: inherit;
+}
+.acc__head:hover { background: #fafafa; }
+.acc__num {
+  flex: 0 0 auto; width: 38px; height: 38px; border-radius: 50%;
+  background: var(--yellow); display: grid; place-items: center; font-weight: 700;
+}
+.acc__title { flex: 1; font-weight: 600; }
+.acc__title small { display: block; font-weight: 400; color: var(--muted); font-size: 13px; }
+.acc__chev { transition: transform .25s; font-size: 18px; color: var(--muted); }
+.acc.is-open .acc__chev { transform: rotate(180deg); }
+.acc__body { display: none; padding: 4px 24px 20px 74px; }
+.acc.is-open .acc__body { display: block; }
+.acc__body ol { margin: 0; padding-left: 1.2em; }
+.acc__body li { margin: 6px 0; }
+.acc__body ol ol { list-style: none; padding-left: .6em; color: var(--muted); font-size: 15px; }
+.acc__body ol ol li { margin: 3px 0; }
+.acc-tools { display: flex; justify-content: flex-end; margin-bottom: 12px; }
+.linkbtn { background: none; border: 0; color: var(--teal); cursor: pointer; font: inherit; font-size: 14px; text-decoration: underline; }
+
+/* ---------- Κόστος ---------- */
+.prices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 24px 0; }
+.price {
+  border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; text-align: center;
+}
+.price--hl { border: 2px solid var(--yellow); position: relative; }
+.price--hl::before {
+  content: "Early Bird"; position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+  background: var(--yellow); font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 20px;
+}
+.price__label { color: var(--muted); font-size: 14px; }
+.price__amount { font-size: 36px; font-weight: 700; margin: 6px 0; }
+.price__note { font-size: 13px; color: var(--muted); }
+.notice {
+  background: var(--gray-light); border-left: 4px solid var(--yellow);
+  padding: 14px 18px; border-radius: 0 var(--radius) var(--radius) 0; font-size: 15px;
+}
+
+/* ---------- Επιστημονική υπεύθυνη ---------- */
+.person { display: flex; gap: 24px; align-items: flex-start; }
+.person__photo {
+  flex: 0 0 130px; height: 130px; border-radius: 50%; background: #d9d9d9;
+  display: grid; place-items: center; color: #888; font-size: 12px; text-align: center;
+}
+
+/* ---------- Footer ---------- */
+.footer { background: var(--dark); color: #d6dbe6; padding: 44px 0 24px; font-size: 14px; }
+.footer__grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 30px; }
+.footer h4 { color: #fff; font-size: 15px; margin-bottom: 12px; }
+.footer a { color: #d6dbe6; text-decoration: none; }
+.footer a:hover { color: var(--yellow); }
+.footer ul { list-style: none; padding: 0; margin: 0; }
+.footer li { margin: 6px 0; }
+.footer__bottom { border-top: 1px solid rgba(255,255,255,.15); margin-top: 30px; padding-top: 18px; font-size: 13px; opacity: .7; }
+
+/* ---------- Σελίδες προγραμμάτων: παλέτα από τις εικονογραφήσεις ----------
+   Σκούρο μπλε (hero + αριστερή στήλη) + χρώμα προγράμματος:
+   1ο = τερακότα / ροδακινί (ομάδα ανθρώπων), 2ο = φασκόμηλο / άμμος (γραφείο) */
+body.p1 { --pc: #c65d47; --pc-dark: #a8462f; --pc-soft: #f6e6dd; --pc-bg: #fbf4ef; --pc-2: #f4c25b; }
+body.p2 { --pc: #6e8f6b; --pc-dark: #4f6f4d; --pc-soft: #ece4d6; --pc-bg: #f8f4ec; --pc-2: #cbae86; }
+
+body.p1, body.p2 { background: var(--pc-bg); }
+.p1 .phero, .p2 .phero { border-bottom: 5px solid var(--pc); }
+.p1 .phero__crumbs a, .p2 .phero__crumbs a { color: var(--pc-2); }
+
+/* αριστερή στήλη: σκούρο μπλε με χρωματιστή λωρίδα */
+.p1 .aside, .p2 .aside { background: var(--navy); border-top: 5px solid var(--pc); }
+.p1 .aside h3, .p2 .aside h3 { color: var(--pc-2); }
+.p1 .aside dt, .p2 .aside dt { color: var(--pc-soft); opacity: .75; }
+
+/* περιεχόμενο */
+.p1 .main, .p2 .main { background: var(--pc-bg); }
+.p1 .tabs, .p2 .tabs { background: var(--pc-soft); border-bottom-color: rgba(0,0,0,.06); }
+.p1 .tab, .p2 .tab { color: var(--navy); opacity: .75; }
+.p1 .tab:hover, .p2 .tab:hover { opacity: 1; }
+.p1 .tab[aria-selected="true"], .p2 .tab[aria-selected="true"] {
+  opacity: 1; color: var(--navy); background: var(--pc-bg); border-bottom-color: var(--pc);
+}
+.p1 .panel h2, .p2 .panel h2 { color: var(--navy); }
+.p1 .panel h2::after, .p2 .panel h2::after { background: var(--pc); }
+
+.p1 .acc, .p2 .acc { background: #fff; border-color: rgba(18,29,56,.10); }
+.p1 .acc__num, .p2 .acc__num { background: var(--pc-soft); color: var(--pc-dark); }
+.p1 .acc.is-open .acc__num, .p2 .acc.is-open .acc__num { background: var(--navy); color: #fff; }
+.p1 .acc.is-open, .p2 .acc.is-open { border-left: 4px solid var(--pc); }
+.p1 .acc__head:hover, .p2 .acc__head:hover { background: var(--pc-bg); }
+.p1 .acc__body li::marker, .p2 .acc__body li::marker { color: var(--pc); font-weight: 700; }
+.p1 .linkbtn, .p2 .linkbtn { color: var(--pc-dark); }
+
+.p1 .notice, .p2 .notice { background: var(--pc-soft); border-left-color: var(--pc); }
+.p1 .price, .p2 .price { background: #fff; }
+.p1 .price--hl, .p2 .price--hl { border-color: var(--pc); background: #fff; }
+.p1 .price--hl::before, .p2 .price--hl::before { background: var(--pc); color: #fff; }
+.p1 .price__amount, .p2 .price__amount { color: var(--navy); }
+.p1 .person__photo, .p2 .person__photo { background: var(--pc-soft); }
+
+/* ---------- Σελίδα προγράμματος: διάταξη τύπου «πρότυπο» ---------- */
+/* Hero: εικονογράφηση δεξιά, σκούρο μπλε αριστερά πίσω από τα γράμματα */
+.p1 .phero, .p2 .phero { background-size: cover; background-repeat: no-repeat; }
+.p1 .phero {
+  background-image:
+    linear-gradient(90deg, rgba(18,29,56,.97) 0%, rgba(18,29,56,.90) 38%, rgba(18,29,56,.50) 68%, rgba(18,29,56,.20) 100%),
+    url('../images/programma-1.jpg');
+  background-position: center, center 45%;
+}
+.p2 .phero {
+  background-image:
+    linear-gradient(90deg, rgba(18,29,56,.97) 0%, rgba(18,29,56,.90) 38%, rgba(18,29,56,.50) 68%, rgba(18,29,56,.20) 100%),
+    url('../images/programma-2.jpg');
+  background-position: center, center 42%;
+}
+.phero__inner { padding: 70px 20px 64px; }
+.phero h1 { margin-bottom: 14px; }
+.phero__meta { font-size: 16px; margin: 4px 0; opacity: .95; }
+.phero__hl { color: var(--yellow); }
+.phero__start { font-size: 21px; margin: 22px 0 26px; }
+.badge-early b { border-bottom: 2px solid rgba(0,0,0,.25); padding-bottom: 6px; margin-bottom: 6px; font-size: 26px; }
+.badge-early span { font-size: 15px; }
+.badge-early small { display: block; font-size: 12px; margin-top: 2px; }
+
+/* Κάτω μέρος: στοιχισμένο σε container, λωρίδα για τα tabs */
+.program-wrap { --band: 72px; background: linear-gradient(to bottom, var(--pc-soft, var(--gray-light)) 0 var(--band), var(--pc-bg, #fff) var(--band)); }
+.program { max-width: var(--max); margin: 0 auto; padding: 0 20px; grid-template-columns: 260px 1fr; }
+.p1 .aside, .p2 .aside { border-top: 0; }
+.aside__inner { padding-top: 0; }
+.aside h3 {
+  display: flex; align-items: center; height: var(--band, 72px); margin: 0 -26px 20px; padding: 0 26px;
+  background: rgba(0,0,0,.22); font-size: 16px; font-weight: 400; letter-spacing: .04em; line-height: 1.3;
+}
+.p1 .tabs, .p2 .tabs { background: var(--pc-soft); padding: 0 8px; }
+.p1 .tab, .p2 .tab {
+  display: flex; align-items: center; height: var(--band, 72px); padding: 0 16px;
+  font-size: 13px; text-align: center; line-height: 1.35; white-space: normal; max-width: 170px;
+  background: linear-gradient(rgba(18,29,56,.28), rgba(18,29,56,.28)) right center / 1px 24px no-repeat;
+}
+.p1 .tab:last-child, .p2 .tab:last-child { background-image: none; }
+.p1 .tab[aria-selected="true"], .p2 .tab[aria-selected="true"] { background-image: none; }
+
+/* ---------- Πλήρης στοίχιση κειμένων ---------- */
+.panel p, .notice, .acc__body li, .person p, .lead-person p,
+.cycle__note, .footer p, .card__text {
+  text-align: justify;
+}
+/* κεντραρισμένα κείμενα: πλήρης στοίχιση, η τελευταία γραμμή στο κέντρο */
+.hero__lead, .section-sub {
+  text-align: justify; text-align-last: center;
+}
+/* Συλλαβισμός με παύλα ΜΟΝΟ σε κινητό.
+   Το js/main.js βάζει «κρυφές» παύλες (&shy;) στα σημεία συλλαβισμού·
+   σε υπολογιστή αγνοούνται (hyphens: none), σε κινητό ενεργοποιούνται (hyphens: manual). */
+.panel p, .notice, .acc__body li, .person p, .lead-person p,
+.cycle__note, .footer p, .card__text, .hero__lead, .section-sub {
+  -webkit-hyphens: none; hyphens: none;
+}
+@media (max-width: 720px) {
+  .panel p, .notice, .acc__body li, .person p, .lead-person p,
+  .cycle__note, .footer p, .card__text, .hero__lead, .section-sub {
+    -webkit-hyphens: manual; hyphens: manual;
+  }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .program { grid-template-columns: 1fr; }
+  .aside__inner { position: static; display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
+  .aside h3, .aside .btn { grid-column: 1 / -1; }
+  .aside dl { display: contents; }
+  .tabs { top: 68px; }
+  .panel { padding: 30px 20px 50px; }
+  .features { grid-template-columns: repeat(2, 1fr); }
+  .badge-early { position: static; transform: none; margin-top: 26px; }
+  .footer__grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  .nav {
+    display: none; position: absolute; top: 68px; left: 0; right: 0;
+    background: #fff; flex-direction: column; align-items: stretch; gap: 0;
+    border-bottom: 1px solid var(--line); box-shadow: var(--shadow);
+  }
+  .nav.is-open { display: flex; }
+  .nav a { padding: 14px 20px; border-top: 1px solid var(--line); }
+  .nav .btn { margin: 12px 20px; text-align: center; }
+  .dd__toggle { width: 100%; padding: 14px 20px; border-top: 1px solid var(--line); justify-content: space-between; }
+  .dd:hover .dd__menu { display: none; }
+  .dd.is-open .dd__menu { display: block; }
+  .dd__menu { position: static; min-width: 0; box-shadow: none; padding: 0; background: var(--gray-light); }
+  .dd__menu::before { display: none; }
+  .nav .dd__menu a { padding-left: 34px; border-top: 1px solid var(--line); }
+  .nav__lang { margin: 0 20px 14px; text-align: center; }
+  .cycle__row { grid-template-columns: 1fr; gap: 8px; }
+  .cycle__row .btn { justify-self: start; }
+  .nav__toggle { display: block; }
+  .brand__sub { display: none; }
+  .cards { grid-template-columns: 1fr; }
+  .prices { grid-template-columns: 1fr; }
+  .acc__body { padding-left: 24px; }
+  .person { flex-direction: column; }
+  .hero { min-height: 460px; }
+}
