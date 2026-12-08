@@ -1,0 +1,3 @@
+# Μόνο αν δημοσιευτεί μέσω Netlify (αντί για GitHub Pages): ο φάκελος της σελίδας
+[build]
+  publish = "public_html"
