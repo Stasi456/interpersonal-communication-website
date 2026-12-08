@@ -10,19 +10,19 @@
   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body class="home">
 
   <div class="announce">
     <strong>Early Bird:</strong> Τιμή 295€ αντί 350€ για έγκαιρες εγγραφές · Δυνατότητα εξόφλησης σε 2 δόσεις
     <button class="announce__close" aria-label="Κλείσιμο">&times;</button>
   </div>
 
-  <header class="header">
+  <header class="header header--overlay">
     <div class="container header__inner">
       <a href="index.html" class="brand">
         <div class="brand__text">
           <div class="brand__title">Διαπροσωπική Επικοινωνία</div>
-          <div class="brand__sub">Πανεπιστήμιο Ιωαννίνων · Επιμόρφωση</div>
+          <div class="brand__sub">Πανεπιστήμιο Ιωαννίνων</div>
         </div>
       </a>
       <button class="nav__toggle" aria-label="Μενού" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -47,11 +47,16 @@
     </div>
   </header>
 
-  <!-- HERO — Φωτογραφία: Noc uoi, Wikimedia Commons, τροποποιημένη (αφαίρεση μπάρας), CC BY-SA 3.0 -->
+  <!-- HERO — Φωτογραφίες (εναλλάσσονται): «Uoi entry-sculpture.jpg» και «Uoi main-entrance.jpg», Noc uoi, Wikimedia Commons, CC BY-SA 3.0 (τροποποιημένες) -->
   <section class="hero hero--photo">
+    <div class="hero__slides" aria-hidden="true"><div class="hero__slide hero__slide--1"></div><div class="hero__slide hero__slide--2"></div></div>
     <div class="hero__inner">
-      <h1><b>Διαπροσωπική Επικοινωνία</b></h1>
+      <h1><span>Διαπροσωπική</span> <span>Επικοινωνία</span></h1>
       <div class="hero__en">Interpersonal Communication</div>
+      <ul class="hero__meta">
+        <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Πανεπιστήμιο Ιωαννίνων</li>
+        <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Φεβρουάριος – Απρίλιος 2027</li>
+      </ul>
       <p class="hero__lead">Προγράμματα επιμόρφωσης για την ανάπτυξη επικοινωνιακών δεξιοτήτων στην οικογένεια, στις σχέσεις και στον επαγγελματικό χώρο.</p>
       <form class="search" role="search" autocomplete="off">
         <input class="search__input" type="search" autocomplete="off" spellcheck="false" placeholder="Αναζήτηση Προγράμματος" aria-label="Αναζήτηση Προγράμματος">
@@ -73,19 +78,15 @@
       <div class="cards">
         <a href="programma-1.html" class="card card--faded" style="background-image: url('images/programma-1.jpg'); background-position: center top;">
           <div class="card__body">
-            <div class="card__line"></div>
             <h3 class="card__title">Η Τέχνη της Διαπροσωπικής Επικοινωνίας: Οικογένεια, Προσωπικές και Κοινωνικές Σχέσεις</h3>
             <div class="card__meta">90 ώρες · Έναρξη Φεβρουάριος 2027</div>
-            <span class="card__more">Περισσότερα →</span>
           </div>
         </a>
 
         <a href="programma-2.html" class="card card--faded card--vivid" style="background-image: url('images/programma-2.jpg'); background-position: center;">
           <div class="card__body">
-            <div class="card__line"></div>
             <h3 class="card__title">Η Τέχνη της Διαπροσωπικής Επαγγελματικής Επικοινωνίας: Εργασία, Υγεία και Εκπαίδευση</h3>
             <div class="card__meta">90 ώρες · Έναρξη Φεβρουάριος 2027</div>
-            <span class="card__more">Περισσότερα →</span>
           </div>
         </a>
       </div>
@@ -93,7 +94,7 @@
   </section>
 
   <!-- ΒΑΣΙΚΑ ΣΤΟΙΧΕΙΑ -->
-  <section class="section section--gray">
+  <section class="section section--gray section--stats">
     <div class="container">
       <div class="features">
         <div class="feature"><div class="feature__num">90</div><div class="feature__label">ώρες εκπαίδευσης ανά πρόγραμμα</div></div>
@@ -133,7 +134,31 @@
   <section class="section section--gray" id="ypeythyni">
     <div class="container">
       <h2 class="section-title">Επιστημονική Υπεύθυνη</h2>
-      <p class="section-sub"><strong>Άρτεμις Γιώτσα</strong><br>Καθηγήτρια Κοινωνικής Ψυχολογίας του Παιδαγωγικού Τμήματος Νηπιαγωγών του Πανεπιστημίου Ιωαννίνων</p>
+      <div class="director">
+        <div class="director__avatar" aria-hidden="true">ΑΓ</div>
+        <div class="director__body">
+          <h3 class="director__name">Άρτεμις Γιώτσα</h3>
+          <div class="director__role">Καθηγήτρια Κοινωνικής Ψυχολογίας</div>
+          <div class="director__dept">Παιδαγωγικό Τμήμα Νηπιαγωγών · Πανεπιστήμιο Ιωαννίνων</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ΚΛΕΙΣΙΜΟ: ΚΑΝΕ ΑΙΤΗΣΗ -->
+  <section class="cta-band">
+    <div class="container">
+      <div class="cta-band__box">
+        <div class="cta-band__text">
+          <div class="cta-band__eyebrow">1ος Κύκλος · Φεβρουάριος – Απρίλιος 2027</div>
+          <h2 class="cta-band__title">Ξεκινήστε τον <span>Φεβρουάριο 2027</span></h2>
+          <p class="cta-band__note"><strong>Early Bird:</strong> 295€ αντί 350€ για έγκαιρες εγγραφές · Δυνατότητα εξόφλησης σε 2 δόσεις</p>
+        </div>
+        <div class="cta-band__actions">
+          <a href="programma-1.html#aitisi" class="btn btn--yellow">Κάνε Αίτηση</a>
+          <a href="#programmata" class="cta-band__link">Δες τα Προγράμματα</a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -152,7 +177,7 @@
           </ul>
         </div>
       </div>
-      <div class="footer__bottom">© 2026 Διαπροσωπική Επικοινωνία · Πανεπιστήμιο Ιωαννίνων<div class="footer__credit"><a href="https://unsplash.com/illustrations/group-of-diverse-people-standing-with-arms-around-each-other-sUO4pFWiIGA" target="_blank" rel="noopener">Illustration</a> by <a href="https://unsplash.com/@afieqabdillah/illustrations" target="_blank" rel="noopener">Afieq Abdillah</a> on <a href="https://unsplash.com/illustrations" target="_blank" rel="noopener">Unsplash</a> · <a href="https://unsplash.com/illustrations/man-working-on-laptop-at-a-desk-MNeOtIzz-DM" target="_blank" rel="noopener">Illustration</a> by <a href="https://unsplash.com/@maulana_ahmad/illustrations" target="_blank" rel="noopener">maulana ahmad</a> on <a href="https://unsplash.com/illustrations" target="_blank" rel="noopener">Unsplash</a><br>Φωτογραφία: <a href="https://commons.wikimedia.org/wiki/File:Uoi_main-entrance.jpg" target="_blank" rel="noopener">«Uoi main-entrance.jpg»</a> από Noc uoi, μέσω Wikimedia Commons (τροποποιημένη), <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a></div></div>
+      <div class="footer__bottom">© 2026 Διαπροσωπική Επικοινωνία · Πανεπιστήμιο Ιωαννίνων<div class="footer__credit"><a href="https://unsplash.com/illustrations/group-of-diverse-people-standing-with-arms-around-each-other-sUO4pFWiIGA" target="_blank" rel="noopener">Illustration</a> by <a href="https://unsplash.com/@afieqabdillah/illustrations" target="_blank" rel="noopener">Afieq Abdillah</a> on <a href="https://unsplash.com/illustrations" target="_blank" rel="noopener">Unsplash</a> · <a href="https://unsplash.com/illustrations/man-working-on-laptop-at-a-desk-MNeOtIzz-DM" target="_blank" rel="noopener">Illustration</a> by <a href="https://unsplash.com/@maulana_ahmad/illustrations" target="_blank" rel="noopener">maulana ahmad</a> on <a href="https://unsplash.com/illustrations" target="_blank" rel="noopener">Unsplash</a><br>Φωτογραφίες: <a href="https://commons.wikimedia.org/wiki/Special:Redirect/page/4796508" target="_blank" rel="noopener">«Uoi entry-sculpture.jpg»</a> (σμίκρυνση) και <a href="https://commons.wikimedia.org/wiki/File:Uoi_main-entrance.jpg" target="_blank" rel="noopener">«Uoi main-entrance.jpg»</a> (τροποποιημένη) από Noc uoi, Own work, μέσω Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a></div></div>
     </div>
   </footer>
 

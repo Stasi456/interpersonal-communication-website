@@ -523,3 +523,474 @@ body.p1, body.p2 { background: var(--pc-bg); }
   .person { flex-direction: column; }
   .hero { min-height: 460px; }
 }
+
+/* ---------- Αρχική: η φωτογραφία ανεβαίνει πίσω από το μενού ----------
+   Η μπάρα Early Bird μένει από πάνω. Το μενού είναι διάφανο πάνω στη φωτογραφία
+   και γίνεται λευκό όταν κυλάμε (το js/main.js βάζει την κλάση is-scrolled). */
+.header--overlay {
+  background: transparent; border-bottom-color: transparent;
+  transition: background .3s, border-color .3s, box-shadow .3s;
+}
+/* μενού σε όλο το πλάτος: τίτλος τέρμα αριστερά, μενού τέρμα δεξιά */
+.header--overlay .header__inner { max-width: none; padding: 0 32px; }
+@media (max-width: 720px) { .header--overlay .header__inner { padding: 0 20px; } }
+.header--overlay.is-scrolled { background: #fff; border-bottom-color: var(--line); box-shadow: 0 2px 14px rgba(18,29,56,.10); }
+.header--overlay:not(.is-scrolled) .brand__title { color: #fff; }
+.header--overlay:not(.is-scrolled) .brand__sub { color: rgba(255,255,255,.8); }
+.header--overlay:not(.is-scrolled) .nav__toggle { border-color: rgba(255,255,255,.5); }
+.header--overlay:not(.is-scrolled) .nav__toggle span { background: #fff; }
+@media (min-width: 721px) {
+  .header--overlay:not(.is-scrolled) .nav > a:not(.btn),
+  .header--overlay:not(.is-scrolled) .dd__toggle { color: #fff; }
+  .header--overlay:not(.is-scrolled) .nav > a:not(.btn):hover,
+  .header--overlay:not(.is-scrolled) .dd__toggle:hover { color: var(--yellow); }
+}
+/* ανοιχτό μενού στο κινητό: λευκό header */
+.header--overlay:has(.nav.is-open) { background: #fff; }
+.header--overlay:has(.nav.is-open) .brand__title { color: var(--text); }
+.header--overlay:has(.nav.is-open) .brand__sub { color: var(--muted); }
+.header--overlay:has(.nav.is-open) .nav__toggle { border-color: var(--line); }
+.header--overlay:has(.nav.is-open) .nav__toggle span { background: var(--text); }
+
+/* το hero ανεβαίνει κατά το ύψος του μενού (68px)· η επιγραφή μένει στην ίδια θέση σε σχέση με τα γράμματα */
+.header--overlay + .hero { margin-top: -69px; min-height: 588px; }
+.header--overlay + .hero .hero__inner { padding-top: 138px; }
+.header--overlay + .hero--photo { background-position: center, center, 0% calc(276px - 21.3vw); }
+@media (max-width: 1100px) {
+  .header--overlay + .hero--photo { background-position: center, center, 30% 30%; }
+}
+@media (max-width: 720px) {
+  .header--overlay + .hero { min-height: 528px; }
+}
+
+/* ---------- Αρχική: δύο φωτογραφίες hero που εναλλάσσονται ----------
+   1: images/hero-sculpture.jpg — το γλυπτό στην είσοδο της Πανεπιστημιούπολης.
+   2: images/hero.jpg — το κτίριο με την επιγραφή· κομμένη η φθαρμένη πάνω άκρη (250px του αρχείου),
+      η επιγραφή (στο 56.75% του πλάτους) στη μέση της οθόνης.
+   Από πάνω τους το σκούρο μπλε φίλτρο. Κύκλος 16s: κάθε φωτογραφία ~7s, απαλό σβήσιμο ~1.3s. */
+.hero--photo, .header--overlay + .hero--photo { background: #121d38; }
+.hero__slides { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.hero__slide { position: absolute; inset: 0; background-repeat: no-repeat; }
+.hero__slide--1 {             /* 112% πλάτος, λίγο αριστερά: το γλυπτό στην αριστερή πλευρά */
+  background-image: url('../images/hero-sculpture.jpg');
+  background-size: max(112%, 1000px) auto; background-position: 78% 40%;
+}
+.hero__slide--2 {             /* η φωτογραφία του κτιρίου: η επιγραφή (στο 56.75% του πλάτους της) στη μέση της σελίδας οριζόντια·
+                                 πλάτος 116% (ελάχιστο 1000px) ώστε να μη μένει κενό δεξιά και να γεμίζει το ύψος */
+  --img: max(116vw, 1000px);
+  background-image: url('../images/hero.jpg');
+  background-size: var(--img) auto; background-position: calc(50vw - var(--img) * .5675) 50%;
+  opacity: 0; animation: hero-swap 16s ease-in-out infinite;
+}
+.hero__slides::after {          /* βαθύ σκούρο μπλε φίλτρο */
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(12,19,40,.86) 0%, rgba(14,23,46,.84) 55%, rgba(14,23,46,.70) 82%, rgba(8,13,30,.82) 100%);   /* πιο ελαφρύ κάτω, για να διαβάζεται η επιγραφή */
+}
+@keyframes hero-swap { 0%, 42% { opacity: 0; } 50%, 92% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .hero__slide--2 { animation: none; } }
+.hero--photo h1, .hero--photo .hero__en, .hero--photo .hero__lead { text-shadow: 0 2px 16px rgba(8,12,26,.6); }
+.hero--photo .hero__inner { z-index: 1; }
+
+/* πιο ψηλή εικόνα προς τα κάτω: τα γράμματα μένουν στη θέση τους, ο επιπλέον χώρος μπαίνει από κάτω */
+.header--overlay + .hero { align-items: flex-start; min-height: 740px; }
+@media (max-width: 720px) {
+  .header--overlay + .hero { min-height: 620px; }
+}
+
+/* ---------- Αρχική: τυπογραφία hero (σοβαρό, ακαδημαϊκό ύφος) ----------
+   Παλέτα: σκούρο μπλε, ατσαλί γαλάζιο (#9fb3d9 / #8fa8d6), λευκό· κουμπιά κίτρινα.
+   Λεπτό πλαίσιο -> υπότιτλος -> τίτλος -> λεπτή γραμμή -> στοιχεία -> περιγραφή -> αναζήτηση -> κουμπί. */
+.header--overlay + .hero--photo .hero__inner { padding-top: 110px; padding-bottom: 70px; }
+
+.hero__ribbon {
+  display: inline-block; color: #c9d6f0;
+  font-size: 12px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase;
+  padding: 7px 18px; margin-bottom: 22px;
+  border: 1px solid rgba(201,214,240,.4); border-radius: 2px;
+}
+.hero--photo .hero__en,
+.header--overlay + .hero--photo .hero__en {
+  font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .32em;
+  color: #9fb3d9; opacity: 1; margin: 0 0 14px;
+}
+.hero--photo h1 {
+  font-weight: 600;
+  font-size: clamp(34px, 4.6vw, 60px); line-height: 1.12; letter-spacing: .02em;
+  text-transform: uppercase;   /* κεφαλαία (χωρίς τόνους, λόγω lang="el") */
+  margin: 0; text-shadow: 0 2px 20px rgba(8,12,26,.5);
+}
+.hero--photo h1 span { display: block; }
+.hero--photo h1::after {               /* λεπτή διαχωριστική γραμμή */
+  content: ""; display: block; width: 64px; height: 2px; background: #8fa8d6; margin: 26px auto 22px;
+}
+.hero__meta {
+  list-style: none; margin: 0 0 20px; padding: 0;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 34px;
+  font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #dfe6f3;
+}
+.hero__meta li { display: flex; align-items: center; gap: 9px; }
+.hero__meta svg { color: #8fa8d6; flex: 0 0 auto; }
+.hero--photo .hero__lead {
+  text-align: center; text-align-last: auto; -webkit-hyphens: none; hyphens: none;
+  text-wrap: balance; font-size: 17px; line-height: 1.65; max-width: 600px; opacity: .85; margin: 0 auto;
+}
+.hero--photo .search { margin: 30px auto 20px; }
+
+/* ---------- Αρχική: χρωματικοί τόνοι στο hero (κίτρινο όπως τα κουμπιά) ---------- */
+.hero__ribbon { color: var(--yellow); border-color: rgba(255,191,31,.55); background: rgba(255,191,31,.08); }
+.hero--photo h1 span + span { color: var(--yellow); }          /* «ΕΠΙΚΟΙΝΩΝΙΑ» σε κίτρινο */
+.hero--photo h1::after { background: var(--yellow); }
+.hero__meta svg { color: var(--yellow); }
+
+/* ---------- Αρχική: σειρά & έμφαση στον τίτλο ----------
+   Κορδέλα (Early Bird) -> ΔΙΑΠΡΟΣΩΠΙΚΗ (λεπτό) / ΕΠΙΚΟΙΝΩΝΙΑ (έντονο, κίτρινο)
+   -> Interpersonal Communication (σαν μετάφραση) -> λεπτή γραμμή -> στοιχεία. */
+.hero--photo h1 { margin-bottom: 14px; }
+.hero--photo h1::after { display: none; }
+.hero--photo h1 span:first-child { font-weight: 300; }
+.hero--photo h1 span + span { font-weight: 700; }
+.hero--photo .hero__en,
+.header--overlay + .hero--photo .hero__en { margin: 0; }
+.hero--photo .hero__en::after {
+  content: ""; display: block; width: 64px; height: 2px; background: var(--yellow); margin: 24px auto 22px;
+}
+
+/* ---------- Αρχική: κείμενο hero κεντραρισμένο κάθετα (στον χώρο κάτω από το μενού των 69px) ---------- */
+.header--overlay + .hero { align-items: center; }
+.header--overlay + .hero--photo .hero__inner { padding-top: 79px; padding-bottom: 110px; }   /* κείμενο ~50px πιο πάνω από το κέντρο */
+
+/* ---------- Αρχική: χωρίς την κίτρινη γραμμή κάτω από το «Interpersonal Communication» ---------- */
+.hero--photo .hero__en::after { display: none; }
+.hero--photo .hero__en, .header--overlay + .hero--photo .hero__en { margin-bottom: 26px; }
+
+/* ---------- Αρχική: πιο κομψή μπάρα αναζήτησης (ημιδιάφανη «γυάλινη», στρογγυλεμένη, κίτρινο κουμπί μέσα) ---------- */
+.hero--photo .search {
+  max-width: 500px; padding: 5px; border-radius: 999px;
+  background: rgba(255,255,255,.10); border: 1px solid rgba(255,255,255,.28);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  box-shadow: 0 8px 28px rgba(5,10,25,.35);
+  transition: background .2s, border-color .2s;
+}
+.hero--photo .search:focus-within { background: rgba(255,255,255,.16); border-color: rgba(255,191,31,.75); }
+.hero--photo .search__input {
+  background: transparent; color: #fff; border-radius: 999px;
+  padding: 10px 18px; font-size: 15px; letter-spacing: .01em;
+}
+.hero--photo .search__input::placeholder { color: rgba(255,255,255,.68); }
+.hero--photo .search__input:focus { outline: none; }
+.hero--photo .search__input::-webkit-search-cancel-button { filter: invert(1); }
+.hero--photo .search__btn {
+  width: 42px; height: 42px; padding: 0; border-radius: 50%; flex: 0 0 auto;
+  transition: background .2s, transform .2s;
+}
+.hero--photo .search__btn:hover { transform: scale(1.06); }
+.hero--photo .search__btn svg { width: 18px; height: 18px; }
+.hero--photo .search__results { top: calc(100% + 8px); border-radius: 14px; }
+
+/* ---------- Αρχική: εμφάνιση του κειμένου ένα-ένα όταν ανοίγει η σελίδα ----------
+   (τελική τιμή transform:none ώστε να μη μένει stacking context — η λίστα αποτελεσμάτων της αναζήτησης μένει από πάνω) */
+@keyframes hero-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+.hero--photo h1 span,
+.hero--photo .hero__en,
+.hero--photo .hero__meta,
+.hero--photo .hero__lead,
+.hero--photo .search,
+.hero--photo .hero__actions { animation: hero-in .8s cubic-bezier(.2,.7,.2,1) both; }
+.hero--photo h1 span:first-child { animation-delay: .15s; }
+.hero--photo h1 span + span      { animation-delay: .35s; }
+.hero--photo .hero__en           { animation-delay: .6s; }
+.hero--photo .hero__meta         { animation-delay: .75s; }
+.hero--photo .hero__lead         { animation-delay: .9s; }
+.hero--photo .search             { animation-delay: 1.05s; }
+.hero--photo .hero__actions      { animation-delay: 1.2s; }
+
+/* ---------- Αρχική: λάμψη που κάνει τον γύρο του κουμπιού «Δες τα Προγράμματα» (στο περίγραμμα) κάθε ~10s ---------- */
+@property --ring { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.hero--photo .hero__actions .btn--yellow { position: relative; overflow: visible; }
+.hero--photo .hero__actions .btn--yellow::after {
+  content: ""; position: absolute; inset: -3px; border-radius: inherit; padding: 2px; pointer-events: none;
+  background: conic-gradient(from var(--ring), transparent 0deg 250deg, rgba(255,255,255,.25) 290deg, #fff 345deg, transparent 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  filter: drop-shadow(0 0 4px rgba(255,255,255,.8));
+  opacity: 0;
+  animation: btn-ring 10s linear 2.4s infinite;   /* γύρος ~2s, μετά παύση ~8s */
+}
+@keyframes btn-ring {
+  0%   { --ring: 0deg;   opacity: 0; }
+  3%   { opacity: 1; }
+  17%  { opacity: 1; }
+  20%  { --ring: 360deg; opacity: 0; }
+  100% { --ring: 360deg; opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero--photo h1 span, .hero--photo .hero__en, .hero--photo .hero__meta,
+  .hero--photo .hero__lead, .hero--photo .search, .hero--photo .hero__actions { animation: none; }
+  .hero--photo .hero__actions .btn--yellow::after { animation: none; display: none; }
+}
+
+/* ---------- Αρχική: αργό ζουμ στις φωτογραφίες (μεγαλώνουν ~4.5% όσο φαίνονται, ξαναρχίζουν όταν είναι κρυφές) ----------
+   Κύκλος 16s όπως η εναλλαγή: η 1η φαίνεται 92%→50% του κύκλου, η 2η 42%→100%. */
+@keyframes hero-zoom { 0% { transform: scale(1); } 60%, 100% { transform: scale(1.045); } }   /* πιο αργό: ~4.5% σε ~9.5s */
+.hero__slide { transform-origin: 50% 50%; will-change: transform; }
+.hero__slide--1 { animation: hero-zoom 16s linear -1.28s infinite; }
+.hero__slide--2 { animation: hero-swap 16s ease-in-out infinite, hero-zoom 16s linear 6.72s infinite both; }
+.hero__slides { will-change: transform; }
+
+/* ---------- Αρχική: στρογγυλεμένο κουμπί «Δες τα Προγράμματα» (ταιριάζει με τη μπάρα αναζήτησης) ---------- */
+.hero--photo .hero__actions .btn { border-radius: 999px; padding-left: 30px; padding-right: 30px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__slide--1 { animation: none; }
+  .hero__slide--2 { animation: none; }
+}
+
+/* =========================================================
+   Αρχική: συνοχή της υπόλοιπης σελίδας με το hero
+   ========================================================= */
+/* εμφάνιση σιγά-σιγά με το scroll (η κλάση .reveal μπαίνει μόνο από τη JS, οπότε χωρίς JS όλα φαίνονται κανονικά).
+   Χρησιμοποιούμε «translate» (όχι transform) ώστε να μη χαλάει το hover των καρτών. */
+.reveal {
+  opacity: 0; translate: 0 28px;
+  transition: opacity .8s cubic-bezier(.2,.7,.2,1), translate .8s cubic-bezier(.2,.7,.2,1);
+}
+.reveal.is-visible { opacity: 1; translate: none; }
+
+/* κίτρινα κουμπιά στρογγυλεμένα, όπως το «Δες τα Προγράμματα» στο hero */
+.home .btn--yellow { border-radius: 999px; }
+.home .cycle .btn--yellow { padding-left: 20px; padding-right: 20px; }
+
+/* κάρτες & πλαίσιο κύκλου λίγο πιο στρογγυλεμένα, σαν τη μπάρα αναζήτησης */
+.home .card, .home .cycle { border-radius: 12px; }
+
+/* λωρίδα με τους αριθμούς: απαλό παστέλ που ταιριάζει με τις εικονογραφήσεις των καρτών */
+.home .section--stats {
+  /* παστέλ ροδακινί → άμμος, από τα χρώματα των εικονογραφήσεων */
+  background: linear-gradient(100deg, #f4e6dc 0%, #f3ebdf 50%, #efe4d0 100%);
+  color: var(--text); padding: 56px 0;
+}
+.home .section--stats .feature__num {
+  color: var(--navy); font-size: 40px; letter-spacing: .02em;
+  font-variant-numeric: tabular-nums;
+}
+.home .section--stats .feature__label {
+  color: var(--muted); font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .12em;
+}
+.home .section--stats .feature + .feature { border-left: 1px solid rgba(18,29,56,.12); }
+@media (max-width: 720px) {
+  .home .section--stats .feature + .feature { border-left: 0; }
+}
+
+/* ---------- Αρχική: ομαλή μετάβαση από το hero στην ενότητα «Προγράμματα» ---------- */
+.hero--photo::after { content: none; }   /* καθαρό τέλος της φωτογραφίας, χωρίς γραμμή */
+.home #programmata { padding-top: 70px; }
+
+/* ---------- Αρχική: ενότητα «Προγράμματα» σε σκούρο μπλε (ανταλλαγή με τη λωρίδα των αριθμών) ---------- */
+.home #programmata { background: var(--navy); color: #fff; padding-bottom: 80px; }
+.home #programmata .section-title { color: #fff; }
+.home #programmata .section-sub { color: #c7d2e8; }
+.home #programmata .card { box-shadow: 0 10px 34px rgba(0,0,0,.35); }
+.home #programmata .card:hover { box-shadow: 0 16px 44px rgba(0,0,0,.45); }
+
+/* ---------- Αρχική: υπότιτλοι ενοτήτων κεντραρισμένοι κανονικά (όχι πλήρης στοίχιση με άνισα κενά) ---------- */
+.home .section-sub {
+  text-align: center; text-align-last: auto; -webkit-hyphens: none; hyphens: none; text-wrap: balance;
+}
+
+/* ---------- Αρχική: κάρτα «Επιστημονική Υπεύθυνη» με αρχικά ---------- */
+.director {
+  display: flex; align-items: center; gap: 28px;
+  max-width: 700px; margin: 40px auto 0; padding: 30px 36px;
+  background: #fff; border-radius: 12px; box-shadow: var(--shadow);
+  border-left: 4px solid var(--yellow);
+}
+.director__avatar {
+  flex: 0 0 auto; width: 96px; height: 96px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: linear-gradient(145deg, #1f2c52, #121d38);
+  color: var(--yellow); font-size: 32px; font-weight: 300; letter-spacing: .06em;
+  box-shadow: 0 0 0 4px #fff, 0 0 0 6px rgba(255,191,31,.55);
+}
+.director__name { font-size: 22px; font-weight: 600; color: var(--navy); margin: 0 0 4px; }
+.director__role { font-size: 16px; color: var(--text); }
+.director__dept {
+  margin-top: 10px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .12em; color: var(--muted);
+}
+@media (max-width: 560px) {
+  .director { flex-direction: column; text-align: center; padding: 28px 22px; border-left: 0; border-top: 4px solid var(--yellow); }
+}
+
+/* ---------- Αρχική: λωρίδα «Κάνε Αίτηση» πριν από το footer ---------- */
+.cta-band { background: var(--gray-light); padding: 0 0 80px; }
+.cta-band__box {
+  position: relative; overflow: hidden;
+  display: flex; align-items: center; justify-content: space-between; gap: 30px; flex-wrap: wrap;
+  max-width: 980px; margin: 0 auto; padding: 44px 50px;
+  border-radius: 16px; color: #fff;
+  background:
+    radial-gradient(60% 120% at 100% 0%, rgba(80,110,180,.35) 0%, rgba(80,110,180,0) 70%),
+    linear-gradient(135deg, #1f2c52 0%, #121d38 70%);
+  box-shadow: 0 18px 50px rgba(18,29,56,.35);
+}
+.cta-band__eyebrow { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .18em; color: #9fb3d9; margin-bottom: 10px; }
+.cta-band__title { font-size: clamp(26px, 3vw, 34px); font-weight: 300; margin: 0 0 12px; }
+.cta-band__title span { font-weight: 700; color: var(--yellow); }
+.cta-band__note { margin: 0; font-size: 15px; color: #dfe6f3; max-width: 520px; }
+.cta-band__note strong { color: var(--yellow); }
+.cta-band__actions { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.cta-band__actions .btn { padding: 14px 34px; font-size: 16px; }
+.cta-band__link { color: #dfe6f3; font-size: 14px; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.cta-band__link:hover { color: var(--yellow); }
+@media (max-width: 720px) {
+  .cta-band__box { padding: 34px 26px; text-align: center; justify-content: center; }
+}
+
+/* ---------- Αρχική: κάρτες προγραμμάτων «δεμένες» με το μπλε φόντο ----------
+   η εικονογράφηση φαίνεται πάνω (ελαφρώς πιο σκούρα) και σβήνει σε σκούρο μπλε πίσω από τα γράμματα */
+.home #programmata .card { background-color: var(--navy-2); color: #fff; border: 1px solid rgba(255,255,255,.08); }
+.home #programmata .card--faded::before,
+.home #programmata .card--vivid::before {
+  background: linear-gradient(to bottom,
+    rgba(18,29,56,.10) 0%, rgba(18,29,56,.18) 28%, rgba(18,29,56,.62) 50%,
+    rgba(18,29,56,.90) 66%, rgba(18,29,56,.97) 100%);
+}
+.home #programmata .card__title { color: #fff; font-weight: 600; }
+.home #programmata .card__meta { color: #c7d2e8; }
+.home #programmata .card__more { color: var(--yellow); }
+.home #programmata .card__more { transition: transform .2s; }
+.home #programmata .card:hover .card__more { transform: translateX(4px); }
+
+/* ---------- Footer (όλες οι σελίδες) σε όλο το πλάτος της οθόνης (όπως το μενού: 32px από τις άκρες) ---------- */
+.footer .container { max-width: none; padding-left: 32px; padding-right: 32px; }
+@media (max-width: 720px) { .footer .container { padding-left: 20px; padding-right: 20px; } }
+.footer__grid { grid-template-columns: minmax(0, 520px) auto; justify-content: space-between; }
+@media (max-width: 720px) { .footer__grid { grid-template-columns: 1fr; } }
+
+/* =========================================================
+   Σελίδες προγραμμάτων: ίδιο ύφος με την αρχική
+   ========================================================= */
+/* στρογγυλεμένα κουμπιά παντού (όπως στην αρχική) */
+.btn { border-radius: 999px; }
+.btn--ghost { border-width: 1px; border-color: rgba(255,255,255,.7); }
+.aside .btn { padding-top: 12px; padding-bottom: 12px; }
+
+/* διάφανο μενού πάνω από την εικόνα (όπως στην αρχική) */
+.header--overlay + .phero { margin-top: -69px; }
+.header--overlay + .phero .phero__inner { padding-top: 139px; }
+
+/* μικρή ετικέτα πάνω από τον τίτλο, όπως το «INTERPERSONAL COMMUNICATION» */
+.phero__eyebrow {
+  font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .28em; color: #9fb3d9; margin-bottom: 16px;
+}
+.phero h1 { text-shadow: 0 2px 18px rgba(0,0,0,.25); }
+
+/* κουτάκι Early Bird στρογγυλεμένο */
+.badge-early { border-radius: 14px; }
+
+/* εμφάνιση ένα-ένα όταν ανοίγει η σελίδα (με «translate» για να μη χαλάει το transform του κουτιού Early Bird) */
+@keyframes rise-in { from { opacity: 0; translate: 0 18px; } to { opacity: 1; translate: none; } }
+.phero__eyebrow, .phero h1, .phero__meta, .phero__start, .phero__actions, .badge-early {
+  animation: rise-in .8s cubic-bezier(.2,.7,.2,1) both;
+}
+.phero__eyebrow { animation-delay: .1s; }
+.phero h1       { animation-delay: .25s; }
+.phero__meta    { animation-delay: .45s; }
+.phero__start   { animation-delay: .6s; }
+.phero__actions { animation-delay: .75s; }
+.badge-early    { animation-delay: .95s; }
+@media (prefers-reduced-motion: reduce) {
+  .phero__eyebrow, .phero h1, .phero__meta, .phero__start, .phero__actions, .badge-early { animation: none; }
+}
+/* σκίαση στο πάνω μέρος ώστε το λευκό μενού να διαβάζεται και πάνω από τα ανοιχτά σημεία της εικόνας */
+.header--overlay + .phero::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 180px; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(18,29,56,.65) 0%, rgba(18,29,56,0) 100%);
+}
+
+/* ---------- Σελίδες προγραμμάτων: στήλη «Πληροφορίες Προγράμματος» ---------- */
+.p1 .aside, .p2 .aside { border-radius: 0 0 14px 14px; align-self: start; padding-bottom: 6px; }
+
+/* ---------- Σελίδες προγραμμάτων: κάρτα Επιστημονικής Υπεύθυνης (ίδια με την αρχική) ---------- */
+.panel .director { margin: 28px 0 0; max-width: 680px; }
+
+/* ---------- Σελίδες προγραμμάτων: θεματικές ενότητες — μπλε κύκλοι με κίτρινο αριθμό, ομαλό άνοιγμα ---------- */
+.p1 .acc__num, .p2 .acc__num { background: var(--navy); color: var(--yellow); font-weight: 700; transition: background .25s, color .25s; }
+.p1 .acc.is-open .acc__num, .p2 .acc.is-open .acc__num { background: var(--yellow); color: var(--navy); }
+.p1 .acc, .p2 .acc { border-radius: 12px; transition: box-shadow .25s, border-color .25s; }
+.p1 .acc:hover, .p2 .acc:hover { box-shadow: 0 6px 20px rgba(18,29,56,.08); }
+.acc__body {
+  display: grid; grid-template-rows: 0fr; padding-top: 0; padding-bottom: 0;
+  transition: grid-template-rows .4s ease, padding .4s ease;
+}
+.acc.is-open .acc__body { display: grid; grid-template-rows: 1fr; padding-top: 4px; padding-bottom: 20px; }
+.acc__body > * { min-height: 0; overflow: hidden; }
+@media (prefers-reduced-motion: reduce) { .acc__body { transition: none; } }
+
+/* οι αριθμοί της λίστας (π.χ. «10.») να μη κόβονται από το overflow του ομαλού ανοίγματος */
+.acc__body > ol { padding-left: 2em; }
+.acc__body { padding-left: 62px; }
+@media (max-width: 720px) { .acc__body { padding-left: 14px; } }
+
+/* ---------- Σελίδες προγραμμάτων: «Οδηγός Σπουδών» γεμάτο (λευκό με σκούρο μπλε γράμματα) ---------- */
+.phero__actions .btn--ghost { background: #fff; border-color: #fff; color: var(--navy); }
+.phero__actions .btn--ghost:hover { background: #e9edf5; border-color: #e9edf5; color: var(--navy); }
+
+/* ---------- Σελίδες προγραμμάτων: η ενεργή καρτέλα «γλιστράει» στη νέα θέση ---------- */
+.tabs.has-ink { position: sticky; }
+.tabs__ink {
+  position: absolute; top: 0; bottom: 0; left: 0; width: 0; z-index: 0; pointer-events: none;
+  background: var(--pc-bg, #fff); border-bottom: 3px solid var(--pc, var(--yellow));
+}
+.tabs.ink-ready .tabs__ink { transition: left .35s cubic-bezier(.4,0,.2,1), width .35s cubic-bezier(.4,0,.2,1); }
+.tabs.has-ink .tab { position: relative; z-index: 1; transition: opacity .25s; }
+.p1 .tabs.has-ink .tab[aria-selected="true"], .p2 .tabs.has-ink .tab[aria-selected="true"],
+.tabs.has-ink .tab[aria-selected="true"] { background-color: transparent; border-bottom-color: transparent; }
+@media (prefers-reduced-motion: reduce) { .tabs.ink-ready .tabs__ink { transition: none; } }
+
+/* ---------- Σελίδες προγραμμάτων: κουτάκια τιμών ---------- */
+.p1 .price, .p2 .price {
+  border-radius: 14px; transition: transform .25s, box-shadow .25s;
+}
+.p1 .price:hover, .p2 .price:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(18,29,56,.12); }
+/* Έγκαιρη εγγραφή: σκούρο μπλε με κίτρινη τιμή (όπως η αρχική) */
+.p1 .price--hl, .p2 .price--hl {
+  background: linear-gradient(160deg, #1f2c52 0%, #121d38 100%); border-color: var(--navy);
+  box-shadow: 0 10px 28px rgba(18,29,56,.25);
+}
+.p1 .price--hl .price__label, .p2 .price--hl .price__label { color: #c7d2e8; }
+.p1 .price--hl .price__amount, .p2 .price--hl .price__amount { color: var(--yellow); }
+.p1 .price--hl .price__note, .p2 .price--hl .price__note { color: #c7d2e8; }
+.p1 .price--hl::before, .p2 .price--hl::before { background: var(--yellow); color: var(--navy); }
+.p1 .tab:last-of-type, .p2 .tab:last-of-type { background-image: none; }   /* χωρίς διαχωριστικό μετά την τελευταία καρτέλα */
+.p1 .phero, .p2 .phero { border-bottom-width: 2px; }   /* πιο λεπτή γραμμή ανάμεσα στην εικόνα και στα κείμενα */
+
+/* ---------- Σελίδες προγραμμάτων: κουτάκι Early Bird σαν post-it ----------
+   κίτρινο χαρτάκι, λίγο στραβό, με ταινία πάνω και «σηκωμένη» γωνία κάτω δεξιά
+   (χρησιμοποιούμε «rotate» ώστε να μη χαλάει το transform που το κεντράρει κάθετα) */
+.badge-early {
+  width: 178px; padding: 30px 20px 24px; text-align: center; color: var(--navy);
+  background: var(--yellow);   /* ίδιο κίτρινο με τα κουμπιά */
+  border: 0; border-radius: 2px 2px 2px 2px;
+  rotate: -4deg;
+  box-shadow: 0 1px 1px rgba(0,0,0,.08), 0 14px 22px -6px rgba(5,10,25,.45), 8px 18px 22px -12px rgba(5,10,25,.35);
+  transition: rotate .3s ease, box-shadow .3s ease;
+}
+.badge-early:hover { rotate: -1deg; }
+/* ταινία στην κορυφή */
+.badge-early::before {
+  content: ""; position: absolute; top: -11px; left: 50%; width: 74px; height: 22px;
+  transform: translateX(-50%) rotate(3deg);
+  background: rgba(255,255,255,.55); box-shadow: 0 1px 2px rgba(0,0,0,.12);
+}
+/* «σηκωμένη» γωνία κάτω δεξιά */
+.badge-early::after {
+  content: ""; position: absolute; right: 0; bottom: 0; width: 26px; height: 26px;
+  background: linear-gradient(135deg, var(--yellow-dark) 0%, #f5b512 48%, rgba(0,0,0,0) 50%);
+  border-radius: 0 0 2px 0;
+  transform: scale(-1, -1); /* η αναδίπλωση «κοιτάει» προς τα μέσα */
+}
+.badge-early__label { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .2em; color: var(--navy); }
+.badge-early__price { font-size: 44px; font-weight: 700; line-height: 1.1; margin: 8px 0 4px; color: var(--navy); }
+.badge-early__old { font-size: 14px; color: rgba(18,29,56,.7); }
+.badge-early__old s { text-decoration-thickness: 1px; }

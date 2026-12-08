@@ -17,12 +17,12 @@
     <button class="announce__close" aria-label="Κλείσιμο">&times;</button>
   </div>
 
-  <header class="header">
+  <header class="header header--overlay">
     <div class="container header__inner">
       <a href="index.html" class="brand">
         <div class="brand__text">
           <div class="brand__title">Διαπροσωπική Επικοινωνία</div>
-          <div class="brand__sub">Πανεπιστήμιο Ιωαννίνων · Επιμόρφωση</div>
+          <div class="brand__sub">Πανεπιστήμιο Ιωαννίνων</div>
         </div>
       </a>
       <button class="nav__toggle" aria-label="Μενού" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -49,6 +49,7 @@
 
   <section class="phero">
     <div class="container phero__inner">
+      <div class="phero__eyebrow">Πρόγραμμα Επιμόρφωσης · 90 ώρες</div>
       <h1>Η Τέχνη της Διαπροσωπικής Επικοινωνίας: Οικογένεια, Προσωπικές και Κοινωνικές Σχέσεις</h1>
       <div class="phero__meta">Επιστημονική Υπεύθυνη: <span class="phero__hl">Άρτεμις Γιώτσα</span></div>
       <div class="phero__start">Έναρξη Μαθημάτων <strong>Φεβρουάριος 2027</strong></div>
@@ -56,7 +57,7 @@
         <a href="#aitisi" data-goto="aitisi" class="btn btn--yellow">Κάνε Αίτηση</a>
         <a href="#" class="btn btn--ghost">Οδηγός Σπουδών</a>
       </div>
-      <div class="badge-early"><b>EARLY<br>BIRD</b><span>Τιμή 295€</span><small>αντί 350€</small></div>
+      <div class="badge-early"><div class="badge-early__label">Early Bird</div><div class="badge-early__price">295€</div><div class="badge-early__old">αντί <s>350€</s></div></div>
     </div>
   </section>
 
@@ -75,7 +76,6 @@
           <dt>Κύκλοι</dt>
           <dd>Δύο κύκλοι ετησίως</dd>
         </dl>
-        <a href="#aitisi" data-goto="aitisi" class="btn btn--yellow">Κάνε Αίτηση</a>
       </div>
     </aside>
 
@@ -210,11 +210,12 @@
       <!-- ΕΠΙΣΤΗΜΟΝΙΚΗ ΥΠΕΥΘΥΝΗ -->
       <section class="panel" id="ypeythyni" role="tabpanel" hidden>
         <h2>Επιστημονική Υπεύθυνη</h2>
-        <div class="person">
-          <div class="person__photo">[φωτογραφία]</div>
-          <div>
-            <h3>Άρτεμις Γιώτσα</h3>
-            <p>Καθηγήτρια Κοινωνικής Ψυχολογίας του Παιδαγωγικού Τμήματος Νηπιαγωγών του Πανεπιστημίου Ιωαννίνων.</p>
+        <div class="director">
+          <div class="director__avatar" aria-hidden="true">ΑΓ</div>
+          <div class="director__body">
+            <h3 class="director__name">Άρτεμις Γιώτσα</h3>
+            <div class="director__role">Καθηγήτρια Κοινωνικής Ψυχολογίας</div>
+            <div class="director__dept">Παιδαγωγικό Τμήμα Νηπιαγωγών · Πανεπιστήμιο Ιωαννίνων</div>
           </div>
         </div>
       </section>
@@ -245,7 +246,7 @@
           </ul>
         </div>
       </div>
-      <div class="footer__bottom">© 2026 Διαπροσωπική Επικοινωνία · Πανεπιστήμιο Ιωαννίνων<div class="footer__credit"><a href="https://unsplash.com/illustrations/group-of-diverse-people-standing-with-arms-around-each-other-sUO4pFWiIGA" target="_blank" rel="noopener">Illustration</a> by <a href="https://unsplash.com/@afieqabdillah/illustrations" target="_blank" rel="noopener">Afieq Abdillah</a> on <a href="https://unsplash.com/illustrations" target="_blank" rel="noopener">Unsplash</a> · <a href="https://unsplash.com/illustrations/man-working-on-laptop-at-a-desk-MNeOtIzz-DM" target="_blank" rel="noopener">Illustration</a> by <a href="https://unsplash.com/@maulana_ahmad/illustrations" target="_blank" rel="noopener">maulana ahmad</a> on <a href="https://unsplash.com/illustrations" target="_blank" rel="noopener">Unsplash</a><br>Φωτογραφία: <a href="https://commons.wikimedia.org/wiki/File:Uoi_main-entrance.jpg" target="_blank" rel="noopener">«Uoi main-entrance.jpg»</a> από Noc uoi, μέσω Wikimedia Commons (τροποποιημένη), <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a></div></div>
+      <div class="footer__bottom">© 2026 Διαπροσωπική Επικοινωνία · Πανεπιστήμιο Ιωαννίνων<div class="footer__credit"><a href="https://unsplash.com/illustrations/group-of-diverse-people-standing-with-arms-around-each-other-sUO4pFWiIGA" target="_blank" rel="noopener">Illustration</a> by <a href="https://unsplash.com/@afieqabdillah/illustrations" target="_blank" rel="noopener">Afieq Abdillah</a> on <a href="https://unsplash.com/illustrations" target="_blank" rel="noopener">Unsplash</a> · <a href="https://unsplash.com/illustrations/man-working-on-laptop-at-a-desk-MNeOtIzz-DM" target="_blank" rel="noopener">Illustration</a> by <a href="https://unsplash.com/@maulana_ahmad/illustrations" target="_blank" rel="noopener">maulana ahmad</a> on <a href="https://unsplash.com/illustrations" target="_blank" rel="noopener">Unsplash</a><br>Φωτογραφίες: <a href="https://commons.wikimedia.org/wiki/Special:Redirect/page/4796508" target="_blank" rel="noopener">«Uoi entry-sculpture.jpg»</a> (σμίκρυνση) και <a href="https://commons.wikimedia.org/wiki/File:Uoi_main-entrance.jpg" target="_blank" rel="noopener">«Uoi main-entrance.jpg»</a> (τροποποιημένη) από Noc uoi, Own work, μέσω Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a></div></div>
     </div>
   </footer>
 
